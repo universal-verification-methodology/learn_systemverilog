@@ -1,0 +1,82 @@
+title: Checker / bind
+footer: learn_systemverilog — sv checker
+slides:
+- type: title
+  title: Checker / bind
+  subtitle: Design RTL and verification checks serve different jobs
+  notes: Design RTL and verification checks serve different jobs. A module describes
+    hardware you synthesize. A checker describes properties you want to hold—assertions
+    about request and acknowledge timing, for example. The bind directive lets you
+    attach a checker to a target instance without editing the design-under-test source.
+    This module is about keeping checks reusable and separate from the RTL you ship.
+- type: bullets
+  title: Checkers attach, they are not the DUT
+  bullets:
+  - Here is the core idea
+  - A checker is a reusable verification unit
+  - Bind connects a checker instance to an existing module instance by name
+  - That means you can add or remove checks in a verification layer instead of sprinkling
+  - Inline asserts in the DUT are fine for tiny local checks
+  notes: 'Here is the core idea. A checker is a reusable verification unit: it can
+    contain assert, assume, and cover properties, but it is not a replacement for
+    a synthesizable module. Bind connects a checker instance to an existing module
+    instance by name, wiring clocks and signals through ports. That means you can
+    add or remove checks in a verification layer instead of sprinkling assertions
+    through every RTL file. Inline asserts in the DUT are fine for tiny local checks,
+    but bind scales better when the same property should ride along with many instances.'
+- type: image
+  title: Browser lab
+  image: assets/lab-starter.png
+  caption: Checker bind lab starter
+  notes: In the browser lab track, open the checker-bind lab and load the starter.
+    You will see the challenge area, view pickers for the DUT, checker, bind attach,
+    and misuse examples, and a topology sketch that shows what connects to what. Start
+    with the bind attach view and read how req_ack_chk hooks onto the fifo instance.
+    Compare that with inline asserts mixed into the DUT source, then look at the misuse
+    preset that treats a checker like the design. The lab guides the details; your
+    job is to see checker as verification layer, not synthesizable RTL.
+- type: bullets
+  title: Real SV practice
+  bullets:
+  - In the real SystemVerilog track
+  - Keep it minimal
+  - The point is not a full formal proof
+  - You are practicing how to declare the checker once and bind it without opening
+    the DUT
+  - '```systemverilog // req_ack_chk.sv'
+  notes: "In the real SystemVerilog track, write a tiny checker with one assert property\
+    \ and a bind statement that attaches it to a module instance. Keep it minimal:\
+    \ clock, reset, request, acknowledge, and a property that ack follows req within\
+    \ a few cycles. The point is not a full formal proof. You are practicing how to\
+    \ declare the checker once and bind it without opening the DUT file.\n\n```systemverilog\n\
+    // req_ack_chk.sv — checker + bind sketch\nchecker req_ack_chk (\n  input logic\
+    \ clk, rst_n,\n  input logic req, ack\n);\n  assert property (@(posedge clk) disable\
+    \ iff (!rst_n)\n    req |-> ##[0:2] ack);\nendchecker\n\nbind fifo req_ack_chk\
+    \ chk_i (\n  .clk(clk), .rst_n(rst_n), .req(req), .ack(ack)\n);\n```"
+- type: bullets
+  title: Pitfalls to watch
+  bullets:
+  - Do not instantiate a checker where you meant a synthesizable module
+  - Do not assume bind magically finds signals; you still connect ports explicitly
+  - Inline asserts are convenient for one-off checks
+  - And remember
+  - Here the goal is literacy, know what checker and bind are for
+  notes: 'Do not instantiate a checker where you meant a synthesizable module—the
+    roles are different. Do not assume bind magically finds signals; you still connect
+    ports explicitly. Inline asserts are convenient for one-off checks, but they can
+    clutter RTL if every module grows its own verification section. And remember:
+    this course teaches design constructs; full UVM and formal flows live elsewhere.
+    Here the goal is literacy—know what checker and bind are for.'
+- type: bullets
+  title: Your turn
+  bullets:
+  - Complete the checklist for at least one track, preferably both
+  - In the browser lab, compare bind attach with inline asserts and explain the misuse
+    example
+  - In the real SystemVerilog track
+  - When you are ready
+  notes: Complete the checklist for at least one track—preferably both. In the browser
+    lab, compare bind attach with inline asserts and explain the misuse example. In
+    the real SystemVerilog track, write a tiny checker and bind statement for a simple
+    req-ack property. When you are ready, take the short quiz, then continue to the
+    IEEE construct version map in the next module.

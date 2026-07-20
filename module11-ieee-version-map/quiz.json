@@ -1,0 +1,53 @@
+{
+  "module": "module11-ieee-version-map",
+  "title": "IEEE version map check",
+  "passing_score": 0.67,
+  "items": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "prompt": "SystemVerilog extensions are standardized under IEEE…",
+      "choices": [
+        "1800",
+        "1364",
+        "1149",
+        "754"
+      ],
+      "answer": 0,
+      "explain": "SystemVerilog lives under IEEE 1800; classic Verilog is IEEE 1364."
+    },
+    {
+      "id": "q2",
+      "type": "multiple_choice",
+      "prompt": "Classic Verilog wire and reg belong primarily to…",
+      "choices": [
+        "IEEE 1364-1995",
+        "IEEE 1800 only",
+        "IEEE 754",
+        "UVM 1.2"
+      ],
+      "answer": 0,
+      "explain": "wire/reg and always @(...) are classic 1364-1995 constructs."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "prompt": "logic and always_ff require a SystemVerilog (1800) language mode in typical tools.",
+      "answer": true,
+      "explain": "Correct: logic and always_* are 1800 constructs, not plain Verilog-95."
+    },
+    {
+      "id": "q4",
+      "type": "multiple_choice",
+      "prompt": "This module’s version map is mainly for…",
+      "choices": [
+        "Literacy—knowing which era introduced a construct",
+        "Replacing the full LRM legal text",
+        "Defining UVM testbench macros",
+        "Synthesizing checkers into RTL"
+      ],
+      "answer": 0,
+      "explain": "The map teaches which standard bucket a construct belongs to, not legal spec details."
+    }
+  ]
+}

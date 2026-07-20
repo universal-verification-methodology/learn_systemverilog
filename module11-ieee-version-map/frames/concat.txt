@@ -1,0 +1,13 @@
+file '/mnt/d/proj/designs/learning/courses/learn_systemverilog/module11-ieee-version-map/frames/slide-1.png'
+duration 34.824
+file '/mnt/d/proj/designs/learning/courses/learn_systemverilog/module11-ieee-version-map/frames/slide-2.png'
+duration 44.352
+file '/mnt/d/proj/designs/learning/courses/learn_systemverilog/module11-ieee-version-map/frames/slide-3.png'
+duration 35.496
+file '/mnt/d/proj/designs/learning/courses/learn_systemverilog/module11-ieee-version-map/frames/slide-4.png'
+duration 25.536
+file '/mnt/d/proj/designs/learning/courses/learn_systemverilog/module11-ieee-version-map/frames/slide-5.png'
+duration 28.032
+file '/mnt/d/proj/designs/learning/courses/learn_systemverilog/module11-ieee-version-map/frames/slide-6.png'
+duration 26.376
+file '/mnt/d/proj/designs/learning/courses/learn_systemverilog/module11-ieee-version-map/frames/slide-6.png'

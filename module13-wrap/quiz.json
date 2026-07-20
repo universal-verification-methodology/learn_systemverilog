@@ -1,0 +1,53 @@
+{
+  "module": "module13-wrap",
+  "title": "SV design wrap check",
+  "passing_score": 0.67,
+  "items": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "prompt": "This course focused on…",
+      "choices": [
+        "SystemVerilog design constructs (IEEE 1800 RTL style)",
+        "UVM testbench methodology only",
+        "Git branching workflows",
+        "Analog circuit simulation"
+      ],
+      "answer": 0,
+      "explain": "learn_systemverilog teaches design constructs; UVM is a separate course path."
+    },
+    {
+      "id": "q2",
+      "type": "multiple_choice",
+      "prompt": "If you mainly used browser labs, a good wrap step is…",
+      "choices": [
+        "Write small .sv sketches for key modules you skipped on Track A",
+        "Never touch a real editor",
+        "Skip always_ff and always_comb forever",
+        "Delete the tools index"
+      ],
+      "answer": 0,
+      "explain": "Closing track gaps with real .sv practice locks in what the browser labs introduced."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "prompt": "UVM 2017 is the natural next step for everyone finishing this course.",
+      "answer": false,
+      "explain": "Correct: UVM, protocols, and simulator courses are options—pick what matches your path."
+    },
+    {
+      "id": "q4",
+      "type": "multiple_choice",
+      "prompt": "always_ff is for…",
+      "choices": [
+        "Sequential logic with clocked updates",
+        "Pure combinational logic only",
+        "Package imports",
+        "Bind directives only"
+      ],
+      "answer": 0,
+      "explain": "always_ff expresses sequential intent; always_comb is for combinational logic."
+    }
+  ]
+}

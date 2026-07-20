@@ -1,0 +1,83 @@
+title: Packages & import
+footer: learn_systemverilog — sv packages
+slides:
+- type: title
+  title: Packages & import
+  subtitle: Large designs repeat the same type names, parameters, and helper functions
+    in many files
+  notes: Large designs repeat the same type names, parameters, and helper functions
+    in many files. SystemVerilog packages let you declare those shared items once
+    and reuse them across modules. An import then brings package names into your current
+    scope—or you can refer to them explicitly with the package scope operator. This
+    module is about organizing reusable declarations without scattering copies through
+    every module.
+- type: bullets
+  title: Declare once, import or qualify
+  bullets:
+  - Here is the core idea
+  - A package holds reusable declarations
+  - A wildcard import brings every name from the package into the enclosing scope
+    as a bare
+  - A selective import brings only one name
+  - If you skip import entirely
+  - Import is scoped to the region where it appears
+  notes: 'Here is the core idea. A package holds reusable declarations: parameters,
+    typedefs, functions, and constants—not RTL structure like always blocks or module
+    instances. A wildcard import brings every name from the package into the enclosing
+    scope as a bare identifier. A selective import brings only one name. If you skip
+    import entirely, you can still use package-name double-colon item-name anywhere
+    you need it. Import is scoped to the region where it appears, usually at the top
+    of a module or compilation unit.'
+- type: image
+  title: Browser lab
+  image: assets/lab-starter.png
+  caption: Packages lab starter
+  notes: In the browser lab track, open the packages lab and load the starter. You
+    will see the challenge area, an import-mode picker, and a scope table that shows
+    which bare names are visible in the module. Start with wildcard import and notice
+    that WIDTH, byte_t, and helper functions resolve without a prefix. Then try selective
+    import and see that only the imported name is bare-visible. Switch to package-scope-only
+    mode and read how double-colon qualification works without any import. The lab
+    guides the details; your job is to connect each import style to what the compiler
+    can see.
+- type: bullets
+  title: Real SV practice
+  bullets:
+  - In the real SystemVerilog track
+  - Keep it minimal
+  - The point is not a full library
+  - You are practicing how shared names leave the package and enter module scope cleanly
+  - '```systemverilog // types_pkg.sv , shared declarations package types_pkg'
+  notes: "In the real SystemVerilog track, write a tiny package with one parameter\
+    \ and one typedef, then use it from a module with a selective import. Keep it\
+    \ minimal: a types package, one imported WIDTH parameter, and one signal declaration\
+    \ that uses it. The point is not a full library. You are practicing how shared\
+    \ names leave the package and enter module scope cleanly.\n\n```systemverilog\n\
+    // types_pkg.sv — shared declarations\npackage types_pkg;\n  parameter int WIDTH\
+    \ = 8;\n  typedef logic [WIDTH-1:0] byte_t;\nendpackage\n\nmodule pkg_demo;\n\
+    \  import types_pkg::WIDTH;\n  logic [WIDTH-1:0] data;\nendmodule\n```"
+- type: bullets
+  title: Pitfalls to watch
+  bullets:
+  - Do not put synthesizable hardware structure inside a package
+  - Do not assume a wildcard import in one file automatically applies everywhere
+  - Do not import the wrong package and expect the right WIDTH to appear
+  - And remember
+  notes: 'Do not put synthesizable hardware structure inside a package—packages share
+    declarations, they do not replace modules. Do not assume a wildcard import in
+    one file automatically applies everywhere; import scope is local. Do not import
+    the wrong package and expect the right WIDTH to appear—qualify with the correct
+    package name when in doubt. And remember: explicit package-scope syntax is often
+    clearer in large projects than importing everything.'
+- type: bullets
+  title: Your turn
+  bullets:
+  - Complete the checklist for at least one track, preferably both
+  - In the browser lab, compare wildcard import, selective import
+  - In the real SystemVerilog track
+  - When you are ready
+  notes: Complete the checklist for at least one track—preferably both. In the browser
+    lab, compare wildcard import, selective import, and package-scope-only access.
+    In the real SystemVerilog track, write a tiny package and import at least one
+    name into a module. When you are ready, take the short quiz, then continue to
+    unique and priority case in the next module.

@@ -1,0 +1,13 @@
+file '/mnt/d/proj/designs/learning/courses/learn_systemverilog/module01-bit-vs-logic/frames/slide-1.png'
+duration 25.632
+file '/mnt/d/proj/designs/learning/courses/learn_systemverilog/module01-bit-vs-logic/frames/slide-2.png'
+duration 30.456
+file '/mnt/d/proj/designs/learning/courses/learn_systemverilog/module01-bit-vs-logic/frames/slide-3.png'
+duration 30.456
+file '/mnt/d/proj/designs/learning/courses/learn_systemverilog/module01-bit-vs-logic/frames/slide-4.png'
+duration 27.624
+file '/mnt/d/proj/designs/learning/courses/learn_systemverilog/module01-bit-vs-logic/frames/slide-5.png'
+duration 26.328
+file '/mnt/d/proj/designs/learning/courses/learn_systemverilog/module01-bit-vs-logic/frames/slide-6.png'
+duration 26.688
+file '/mnt/d/proj/designs/learning/courses/learn_systemverilog/module01-bit-vs-logic/frames/slide-6.png'

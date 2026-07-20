@@ -1,0 +1,53 @@
+{
+  "module": "module01-bit-vs-logic",
+  "title": "bit vs logic check",
+  "passing_score": 0.67,
+  "items": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "prompt": "Which SystemVerilog type is 4-state?",
+      "choices": [
+        "bit",
+        "logic",
+        "int",
+        "byte"
+      ],
+      "answer": 1,
+      "explain": "`logic` can represent 0, 1, X, and Z."
+    },
+    {
+      "id": "q2",
+      "type": "multiple_choice",
+      "prompt": "What happens when X or Z is assigned into a `bit`?",
+      "choices": [
+        "It stays X or Z",
+        "It becomes a random value",
+        "It collapses to 0",
+        "It becomes 1"
+      ],
+      "answer": 2,
+      "explain": "`bit` is 2-state only, so X and Z collapse instead of remaining visible."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "prompt": "Using `bit` in the wrong place can hide an X-related bug.",
+      "answer": true,
+      "explain": "Correct: if an unknown collapses before a checker sees it, the bug can be masked."
+    },
+    {
+      "id": "q4",
+      "type": "multiple_choice",
+      "prompt": "A good default rule of thumb is…",
+      "choices": [
+        "Use `bit` for all RTL and `logic` only in comments",
+        "Use `logic` for RTL/debug visibility and `bit` when you intentionally want 0/1-only values",
+        "Never use `bit` anywhere",
+        "Always convert `logic` to `bit` before checking anything"
+      ],
+      "answer": 1,
+      "explain": "Use `logic` when you want unknowns to remain visible; use `bit` intentionally for 2-state values."
+    }
+  ]
+}

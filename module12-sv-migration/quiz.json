@@ -1,0 +1,53 @@
+{
+  "module": "module12-sv-migration",
+  "title": "SV migration check",
+  "passing_score": 0.67,
+  "items": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "prompt": "For most RTL signals, wire/reg in 1364 style usually migrates toward…",
+      "choices": [
+        "logic",
+        "class",
+        "package",
+        "bind"
+      ],
+      "answer": 0,
+      "explain": "logic covers most RTL nets and variables; wire may remain for special multi-driver cases."
+    },
+    {
+      "id": "q2",
+      "type": "multiple_choice",
+      "prompt": "always @(posedge clk) for sequential logic should migrate toward…",
+      "choices": [
+        "always_ff",
+        "always_comb",
+        "always_latch only",
+        "initial"
+      ],
+      "answer": 0,
+      "explain": "always_ff states sequential intent clearly compared with legacy always @(...)."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "prompt": "Migration means rewriting every file at once before any compile succeeds.",
+      "answer": false,
+      "explain": "Correct: incremental, reviewable idiom swaps are the practical approach."
+    },
+    {
+      "id": "q4",
+      "type": "multiple_choice",
+      "prompt": "always @(*) for combinational logic should migrate toward…",
+      "choices": [
+        "always_comb",
+        "always_ff",
+        "fork/join",
+        "typedef"
+      ],
+      "answer": 0,
+      "explain": "always_comb expresses combinational intent with automatic sensitivity."
+    }
+  ]
+}

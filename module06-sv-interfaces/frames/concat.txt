@@ -1,0 +1,13 @@
+file '/mnt/d/proj/designs/learning/courses/learn_systemverilog/module06-sv-interfaces/frames/slide-1.png'
+duration 26.736
+file '/mnt/d/proj/designs/learning/courses/learn_systemverilog/module06-sv-interfaces/frames/slide-2.png'
+duration 34.8
+file '/mnt/d/proj/designs/learning/courses/learn_systemverilog/module06-sv-interfaces/frames/slide-3.png'
+duration 34.8
+file '/mnt/d/proj/designs/learning/courses/learn_systemverilog/module06-sv-interfaces/frames/slide-4.png'
+duration 26.52
+file '/mnt/d/proj/designs/learning/courses/learn_systemverilog/module06-sv-interfaces/frames/slide-5.png'
+duration 28.176
+file '/mnt/d/proj/designs/learning/courses/learn_systemverilog/module06-sv-interfaces/frames/slide-6.png'
+duration 26.616
+file '/mnt/d/proj/designs/learning/courses/learn_systemverilog/module06-sv-interfaces/frames/slide-6.png'

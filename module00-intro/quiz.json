@@ -1,0 +1,54 @@
+{
+  "module": "module00-intro",
+  "title": "Welcome check",
+  "passing_score": 0.67,
+  "items": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "prompt": "Track A in this course means practice on…",
+      "choices": [
+        "Only the browser tools page",
+        "A real local editor and optional simulator",
+        "GitHub only",
+        "Slides only"
+      ],
+      "answer": 1,
+      "explain": "Track A is the real SystemVerilog workflow: edit RTL design code locally (optionally run a simulator)."
+    },
+    {
+      "id": "q2",
+      "type": "multiple_choice",
+      "prompt": "Track B is mainly for…",
+      "choices": [
+        "Installing SystemVerilog tools",
+        "Browser concept labs and quick feedback",
+        "Replacing a real editor forever",
+        "Editing the syllabus"
+      ],
+      "answer": 1,
+      "explain": "Track B builds intuition in the browser; it does not replace writing design SystemVerilog you will commit."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "prompt": "This course is about SystemVerilog design constructs, not UVM.",
+      "answer": true,
+      "explain": "Correct: UVM stays in learn_uvm2017; this course teaches IEEE 1800 design constructs."
+    },
+    {
+      "id": "q4",
+      "type": "multiple_choice",
+      "prompt": "A good first rhythm for learning an intro module is…",
+      "choices": [
+        "Skip the README and only watch slides",
+        "Browser-first for intuition, then Track A for practice",
+        "Only copy commands without a checklist",
+        "Start with UVM"
+      ],
+      "answer": 1,
+      "explain": "Browser-first for the idea, then Track A for the hands-on practice, is the recommended path."
+    }
+  ]
+}
+

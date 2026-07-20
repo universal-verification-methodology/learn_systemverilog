@@ -1,0 +1,90 @@
+title: Interfaces & modports
+footer: learn_systemverilog — sv interfaces
+slides:
+- type: title
+  title: Interfaces & modports
+  subtitle: When a block talks over several related signals, clock, reset, valid,
+    ready
+  notes: When a block talks over several related signals—clock, reset, valid, ready,
+    and data—it is easy for port lists to sprawl. SystemVerilog interfaces let you
+    bundle those signals once and pass the bundle as a single connection. Modports
+    then give each role its own view with the right directions. This module is about
+    grouping a bus cleanly and wiring producer and consumer modules without direction
+    mistakes.
+- type: bullets
+  title: Bundle once, view by role
+  bullets:
+  - Here is the core idea
+  - An interface declares the shared signals in one place
+  - A modport names a role, source or destination
+  - 'The producer uses the source modport: it drives valid and data, and receives
+    ready'
+  - 'The consumer uses the destination modport: it receives valid and data, and drives
+    ready'
+  - Clock and reset are typically inputs on both sides
+  notes: 'Here is the core idea. An interface declares the shared signals in one place.
+    A modport names a role—source or destination—and assigns input or output direction
+    to each member for that role. The producer uses the source modport: it drives
+    valid and data, and receives ready. The consumer uses the destination modport:
+    it receives valid and data, and drives ready. Clock and reset are typically inputs
+    on both sides. If both modules connect through the same modport, directions collide
+    and the connection is wrong.'
+- type: image
+  title: Browser lab
+  image: assets/lab-starter.png
+  caption: Interfaces lab starter
+  notes: In the browser lab track, open the interfaces lab and load the starter. You
+    will see the challenge area, a view picker for the bundle, source modport, and
+    destination modport, and a connection diagram that checks whether directions complement.
+    Start with the interface bundle, then switch to the source and destination views
+    and read which signals are inputs versus outputs on each side. Try the connect
+    preset and confirm producer uses source while consumer uses destination. The lab
+    guides the details; your job is to see how one bundle supports two consistent
+    role views.
+- type: bullets
+  title: Real SV practice
+  bullets:
+  - In the real SystemVerilog track
+  - 'Keep it minimal: clock, reset, valid, ready, and an eight-bit data field'
+  - The point is not a full protocol proof
+  - You are practicing how to declare the bundle once and pass the correct modport
+    into each
+  - '```systemverilog // stream_if.sv , bundle + complementary modports interface
+    stream_if'
+  notes: "In the real SystemVerilog track, write a tiny sketch that declares a stream\
+    \ interface with source and destination modports, then connect a producer and\
+    \ consumer through complementary modports. Keep it minimal: clock, reset, valid,\
+    \ ready, and an eight-bit data field. The point is not a full protocol proof.\
+    \ You are practicing how to declare the bundle once and pass the correct modport\
+    \ into each module port.\n\n```systemverilog\n// stream_if.sv — bundle + complementary\
+    \ modports\ninterface stream_if;\n  logic       clk, rst_n;\n  logic       valid,\
+    \ ready;\n  logic [7:0] data;\n\n  modport src (\n    input  clk, rst_n, ready,\n\
+    \    output valid, data\n  );\n  modport dst (\n    input  clk, rst_n, valid,\
+    \ data,\n    output ready\n  );\nendinterface\n```"
+- type: bullets
+  title: Pitfalls to watch
+  bullets:
+  - Do not connect both ends through the same modport, valid and ready directions
+    will fight
+  - Do not treat an interface as a replacement for good protocol thinking
+  - Remember that modports are compile-time views
+  - This lab is a design sketch, clocking blocks, VIP
+  notes: 'Do not connect both ends through the same modport—valid and ready directions
+    will fight. Do not treat an interface as a replacement for good protocol thinking;
+    it organizes wires, it does not prove correctness. Remember that modports are
+    compile-time views: they document intent and catch direction errors early. This
+    lab is a design sketch—clocking blocks, VIP, and virtual interfaces belong in
+    verification courses, not here.'
+- type: bullets
+  title: Your turn
+  bullets:
+  - Complete the checklist for at least one track, preferably both
+  - In the browser lab
+  - In the real SystemVerilog track
+  - When you are ready
+  notes: Complete the checklist for at least one track—preferably both. In the browser
+    lab, explain why source and destination modports are complementary, then spot
+    the misuse when both ends use source. In the real SystemVerilog track, write a
+    tiny `.sv` interface with two modports and connect two module instances. When
+    you are ready, take the short quiz, then continue to packages and import in the
+    next module.

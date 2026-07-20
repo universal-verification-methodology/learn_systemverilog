@@ -1,0 +1,53 @@
+{
+  "module": "module06-sv-interfaces",
+  "title": "interfaces modports check",
+  "passing_score": 0.67,
+  "items": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "prompt": "An interface in SystemVerilog is mainly…",
+      "choices": [
+        "A named bundle of related signals",
+        "A replacement for always_ff",
+        "A UVM sequence item",
+        "A synthesis pragma only"
+      ],
+      "answer": 0,
+      "explain": "An interface groups related signals so you can pass one bundle instead of many ports."
+    },
+    {
+      "id": "q2",
+      "type": "multiple_choice",
+      "prompt": "A modport provides…",
+      "choices": [
+        "Random stimulus for testbenches",
+        "A role-specific view with per-signal directions",
+        "Automatic clock generation",
+        "Package import syntax"
+      ],
+      "answer": 1,
+      "explain": "Modports assign input/output directions for one role, such as producer or consumer."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "prompt": "Both ends of a connection should use the same modport name.",
+      "answer": false,
+      "explain": "Correct: complementary modports (e.g. src and dst) keep directions consistent."
+    },
+    {
+      "id": "q4",
+      "type": "multiple_choice",
+      "prompt": "In the lab stream example, the producer should connect through…",
+      "choices": [
+        "modport dst",
+        "modport src",
+        "no modport at all",
+        "a clocking block only"
+      ],
+      "answer": 1,
+      "explain": "The producer drives valid and data, so it uses the source modport in the lab sketch."
+    }
+  ]
+}

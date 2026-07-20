@@ -1,0 +1,53 @@
+{
+  "module": "module09-sv-inside",
+  "title": "inside wildcards check",
+  "passing_score": 0.67,
+  "items": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "prompt": "a inside {0, 1, [8:10]} is true when…",
+      "choices": [
+        "a equals any listed value or any value from 8 through 10 inclusive",
+        "a is always X",
+        "a must equal all values at once",
+        "a is only checked in simulation"
+      ],
+      "answer": 0,
+      "explain": "inside tests membership in the set, including inclusive ranges."
+    },
+    {
+      "id": "q2",
+      "type": "multiple_choice",
+      "prompt": "Wildcard equality in SystemVerilog uses…",
+      "choices": [
+        "== and !=",
+        "==? and !=?",
+        "inside only",
+        "always_comb"
+      ],
+      "answer": 1,
+      "explain": "==? and !=? allow don't-care bits on the right-hand pattern."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "prompt": "Ordinary == treats X on the right as a don't-care wildcard.",
+      "answer": false,
+      "explain": "Ordinary == does not ignore X/Z; use ==? when you want wildcard matching."
+    },
+    {
+      "id": "q4",
+      "type": "multiple_choice",
+      "prompt": "inside is best thought of as…",
+      "choices": [
+        "A compact set-membership test",
+        "A replacement for modports",
+        "A package import statement",
+        "A sequential always block"
+      ],
+      "answer": 0,
+      "explain": "inside answers whether a value is in a set of legal values or ranges."
+    }
+  ]
+}

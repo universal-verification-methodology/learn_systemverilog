@@ -1,0 +1,53 @@
+{
+  "module": "module03-sv-typedefs",
+  "title": "typedef enum struct check",
+  "passing_score": 0.67,
+  "items": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "prompt": "What does typedef do by itself?",
+      "choices": [
+        "Allocates storage for a new signal",
+        "Names a type without allocating storage",
+        "Replaces all logic with bit",
+        "Creates a testbench only"
+      ],
+      "answer": 1,
+      "explain": "`typedef` only creates a type alias; storage appears when you declare a variable of that type."
+    },
+    {
+      "id": "q2",
+      "type": "multiple_choice",
+      "prompt": "A packed struct is mainly useful when…",
+      "choices": [
+        "You want separate unrelated variables with no bit layout",
+        "Several fields should form one bit vector",
+        "You need a UVM sequence",
+        "You want to avoid all type names"
+      ],
+      "answer": 1,
+      "explain": "Packed structs concatenate members into one vector, with the first field at the MSB end."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "prompt": "An unpacked struct can be assigned like a single flat logic vector.",
+      "answer": false,
+      "explain": "Unpacked structs keep separate members; they do not form one assignable bit vector."
+    },
+    {
+      "id": "q4",
+      "type": "multiple_choice",
+      "prompt": "enum is best for…",
+      "choices": [
+        "Naming a small set of states with readable labels",
+        "Replacing all always_ff blocks",
+        "Hiding X propagation",
+        "Making every signal 32 bits wide"
+      ],
+      "answer": 0,
+      "explain": "`enum` maps readable labels to integral values, which is ideal for FSM states and similar sets."
+    }
+  ]
+}

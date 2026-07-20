@@ -1,0 +1,53 @@
+{
+  "module": "module04-multi-dim-arrays",
+  "title": "multi-dim arrays check",
+  "passing_score": 0.67,
+  "items": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "prompt": "Packed array dimensions appear…",
+      "choices": [
+        "After the identifier only",
+        "Before the identifier",
+        "Only in testbenches",
+        "Only inside packages"
+      ],
+      "answer": 1,
+      "explain": "Packed dimensions sit before the name and form one contiguous bit vector."
+    },
+    {
+      "id": "q2",
+      "type": "multiple_choice",
+      "prompt": "logic [3:0] m [1:0] is mainly…",
+      "choices": [
+        "A packed 8-bit vector with no address dimension",
+        "A mixed pattern: packed word width + unpacked depth",
+        "Illegal SystemVerilog",
+        "The same as logic [1:0][3:0]"
+      ],
+      "answer": 1,
+      "explain": "This is the classic memory shape: each word is packed, the array of words is unpacked."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "prompt": "You can assign an entire unpacked array to one flat logic vector.",
+      "answer": false,
+      "explain": "Unpacked arrays are separate elements; they do not concatenate into one assignable vector."
+    },
+    {
+      "id": "q4",
+      "type": "multiple_choice",
+      "prompt": "On a packed 2D declaration, the leftmost packed index is…",
+      "choices": [
+        "The least significant bit group",
+        "The most significant bit group",
+        "Always ignored",
+        "Only for simulation"
+      ],
+      "answer": 1,
+      "explain": "In packed arrays, the leftmost index corresponds to the MSB group in the contiguous vector."
+    }
+  ]
+}

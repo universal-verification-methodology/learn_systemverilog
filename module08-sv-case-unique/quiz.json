@@ -1,0 +1,53 @@
+{
+  "module": "module08-sv-case-unique",
+  "title": "unique priority case check",
+  "passing_score": 0.67,
+  "items": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "prompt": "unique case mainly promises…",
+      "choices": [
+        "Overlapping branches are intentional",
+        "Items are mutually exclusive and coverage is complete",
+        "No default is ever allowed",
+        "Only simulation, not synthesis"
+      ],
+      "answer": 1,
+      "explain": "unique case expects mutex items and that every selector value matches one branch or default."
+    },
+    {
+      "id": "q2",
+      "type": "multiple_choice",
+      "prompt": "priority case is appropriate when…",
+      "choices": [
+        "You want ordered first-match behavior and overlap is intentional",
+        "You never want any branch to match",
+        "You are importing a package",
+        "You need a packed struct"
+      ],
+      "answer": 0,
+      "explain": "priority case documents that first match wins by design, unlike unique's mutex contract."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "prompt": "Plain case warns you when two items overlap.",
+      "answer": false,
+      "explain": "Plain case silently takes the first match; it does not check uniqueness or completeness."
+    },
+    {
+      "id": "q4",
+      "type": "multiple_choice",
+      "prompt": "A unique violation for overlap means…",
+      "choices": [
+        "Two or more items can match the same selector value",
+        "The case has too many defaults",
+        "The selector is always X",
+        "priority was used instead of case"
+      ],
+      "answer": 0,
+      "explain": "unique expects mutually exclusive items; overlap means more than one branch could match."
+    }
+  ]
+}

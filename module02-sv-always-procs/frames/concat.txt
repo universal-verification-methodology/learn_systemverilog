@@ -1,0 +1,13 @@
+file '/mnt/d/proj/designs/learning/courses/learn_systemverilog/module02-sv-always-procs/frames/slide-1.png'
+duration 27.36
+file '/mnt/d/proj/designs/learning/courses/learn_systemverilog/module02-sv-always-procs/frames/slide-2.png'
+duration 29.88
+file '/mnt/d/proj/designs/learning/courses/learn_systemverilog/module02-sv-always-procs/frames/slide-3.png'
+duration 29.184
+file '/mnt/d/proj/designs/learning/courses/learn_systemverilog/module02-sv-always-procs/frames/slide-4.png'
+duration 24.864
+file '/mnt/d/proj/designs/learning/courses/learn_systemverilog/module02-sv-always-procs/frames/slide-5.png'
+duration 32.592
+file '/mnt/d/proj/designs/learning/courses/learn_systemverilog/module02-sv-always-procs/frames/slide-6.png'
+duration 25.704
+file '/mnt/d/proj/designs/learning/courses/learn_systemverilog/module02-sv-always-procs/frames/slide-6.png'

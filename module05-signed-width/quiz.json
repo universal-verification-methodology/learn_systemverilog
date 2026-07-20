@@ -1,0 +1,53 @@
+{
+  "module": "module05-signed-width",
+  "title": "signed width check",
+  "passing_score": 0.67,
+  "items": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "prompt": "4'b1111 read as unsigned 4-bit is…",
+      "choices": [
+        "-1",
+        "0",
+        "15",
+        "255"
+      ],
+      "answer": 2,
+      "explain": "All four bits set is 15 in unsigned magnitude."
+    },
+    {
+      "id": "q2",
+      "type": "multiple_choice",
+      "prompt": "4'b1111 read as signed 4-bit two's complement is…",
+      "choices": [
+        "15",
+        "-1",
+        "1",
+        "Illegal"
+      ],
+      "answer": 1,
+      "explain": "With the sign bit set, the same pattern represents -1 in 4-bit signed form."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "prompt": "Sign-extension copies the top bit when widening a signed value.",
+      "answer": true,
+      "explain": "Sign-extension preserves the signed value by repeating the sign bit into new MSBs."
+    },
+    {
+      "id": "q4",
+      "type": "multiple_choice",
+      "prompt": "To force a value to participate in a signed compare, you can use…",
+      "choices": [
+        "$unsigned(a)",
+        "$signed(a)",
+        "always_latch",
+        "typedef only"
+      ],
+      "answer": 1,
+      "explain": "`$signed(a)` tells the tool to treat `a` as signed in that expression."
+    }
+  ]
+}

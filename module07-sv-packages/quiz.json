@@ -1,0 +1,53 @@
+{
+  "module": "module07-sv-packages",
+  "title": "packages import check",
+  "passing_score": 0.67,
+  "items": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "prompt": "A SystemVerilog package is mainly for…",
+      "choices": [
+        "Reusable declarations like typedefs and parameters",
+        "Replacing module instances",
+        "Generating clocks",
+        "UVM sequence macros only"
+      ],
+      "answer": 0,
+      "explain": "Packages hold shared declarations, not RTL hardware structure like always blocks."
+    },
+    {
+      "id": "q2",
+      "type": "multiple_choice",
+      "prompt": "import types_pkg::* does what?",
+      "choices": [
+        "Imports every name from the package into the current scope",
+        "Deletes the package",
+        "Creates a new module",
+        "Only imports WIDTH"
+      ],
+      "answer": 0,
+      "explain": "Wildcard import brings all exported package names into the enclosing scope."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "prompt": "You can use types_pkg::WIDTH without importing the package.",
+      "answer": true,
+      "explain": "Explicit package-scope syntax works without import; import is optional when you qualify names."
+    },
+    {
+      "id": "q4",
+      "type": "multiple_choice",
+      "prompt": "Selective import types_pkg::WIDTH means…",
+      "choices": [
+        "Only WIDTH is visible as a bare name in that scope",
+        "Every package item is visible everywhere forever",
+        "The package is deleted after import",
+        "WIDTH becomes a module port automatically"
+      ],
+      "answer": 0,
+      "explain": "Selective import exposes just the named item; other package names still need :: or another import."
+    }
+  ]
+}

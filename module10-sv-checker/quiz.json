@@ -1,0 +1,53 @@
+{
+  "module": "module10-sv-checker",
+  "title": "checker bind check",
+  "passing_score": 0.67,
+  "items": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "prompt": "A SystemVerilog checker is mainly…",
+      "choices": [
+        "A reusable verification unit with properties",
+        "A replacement for all RTL modules",
+        "A package import statement",
+        "A type of always_ff block"
+      ],
+      "answer": 0,
+      "explain": "Checkers hold assert/assume/cover properties for verification, not synthesizable DUT logic."
+    },
+    {
+      "id": "q2",
+      "type": "multiple_choice",
+      "prompt": "bind is used to…",
+      "choices": [
+        "Attach a checker or module to a target instance without editing the DUT source",
+        "Replace all ports with modports",
+        "Import a package wildcard",
+        "Convert logic to bit"
+      ],
+      "answer": 0,
+      "explain": "bind hooks a checker instance onto an existing module instance by name."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "prompt": "You should treat a checker instance as the synthesizable design under test.",
+      "answer": false,
+      "explain": "Correct: checkers are for verification; the DUT remains a synthesizable module."
+    },
+    {
+      "id": "q4",
+      "type": "multiple_choice",
+      "prompt": "Compared with inline asserts in the DUT, bind is better when…",
+      "choices": [
+        "You want checks reusable and separate from RTL source",
+        "You never need any properties",
+        "You want to delete all modules",
+        "You only simulate in the browser lab"
+      ],
+      "answer": 0,
+      "explain": "bind keeps verification in a separate layer that can attach without modifying DUT files."
+    }
+  ]
+}

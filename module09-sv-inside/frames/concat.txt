@@ -1,0 +1,13 @@
+file '/mnt/d/proj/designs/learning/courses/learn_systemverilog/module09-sv-inside/frames/slide-1.png'
+duration 28.056
+file '/mnt/d/proj/designs/learning/courses/learn_systemverilog/module09-sv-inside/frames/slide-2.png'
+duration 35.688
+file '/mnt/d/proj/designs/learning/courses/learn_systemverilog/module09-sv-inside/frames/slide-3.png'
+duration 36.528
+file '/mnt/d/proj/designs/learning/courses/learn_systemverilog/module09-sv-inside/frames/slide-4.png'
+duration 26.616
+file '/mnt/d/proj/designs/learning/courses/learn_systemverilog/module09-sv-inside/frames/slide-5.png'
+duration 27.528
+file '/mnt/d/proj/designs/learning/courses/learn_systemverilog/module09-sv-inside/frames/slide-6.png'
+duration 23.424
+file '/mnt/d/proj/designs/learning/courses/learn_systemverilog/module09-sv-inside/frames/slide-6.png'

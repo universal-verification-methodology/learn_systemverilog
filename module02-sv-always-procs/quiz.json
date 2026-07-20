@@ -1,0 +1,53 @@
+{
+  "module": "module02-sv-always-procs",
+  "title": "always procs check",
+  "passing_score": 0.67,
+  "items": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "prompt": "Which block is for combinational logic with automatic sensitivity?",
+      "choices": [
+        "always_ff",
+        "always_comb",
+        "always_latch",
+        "initial"
+      ],
+      "answer": 1,
+      "explain": "`always_comb` is the SystemVerilog block for combinational logic."
+    },
+    {
+      "id": "q2",
+      "type": "multiple_choice",
+      "prompt": "Which block is for edge-triggered registers?",
+      "choices": [
+        "always_comb",
+        "always_ff",
+        "always_latch",
+        "assign"
+      ],
+      "answer": 1,
+      "explain": "`always_ff` is used for flip-flops and registers that update on clock edges."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "prompt": "An incomplete if under always_comb can infer a latch.",
+      "answer": true,
+      "explain": "Correct: missing else/default under always_comb often triggers a latch warning."
+    },
+    {
+      "id": "q4",
+      "type": "multiple_choice",
+      "prompt": "When you intentionally want a latch, you should…",
+      "choices": [
+        "Use always_comb and hope for the best",
+        "Use always_latch and document the intent",
+        "Use always_ff without a clock",
+        "Use initial blocks only"
+      ],
+      "answer": 1,
+      "explain": "Use `always_latch` when a latch is deliberate; do not rely on accidental incomplete combo."
+    }
+  ]
+}

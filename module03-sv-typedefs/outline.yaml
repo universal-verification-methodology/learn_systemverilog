@@ -1,0 +1,86 @@
+title: Typedef / enum / struct
+footer: learn_systemverilog — sv typedefs
+slides:
+- type: title
+  title: Typedef / enum / struct
+  subtitle: SystemVerilog lets you name types and group related fields so your RTL
+    reads like the design you have in mind
+  notes: SystemVerilog lets you name types and group related fields so your RTL reads
+    like the design you have in mind. A `typedef` gives a friendly name to an existing
+    type. An `enum` gives readable labels to state values. A `struct` groups fields
+    together—and when it is packed, those fields form one bit vector. This module
+    is about choosing the right construct so your code stays clear and your widths
+    stay honest.
+- type: bullets
+  title: Name types, label states, pack fields
+  bullets:
+  - Here is the core idea
+  - Use `typedef` when you want a reusable type alias
+  - Use `enum` when a signal represents a small set of named states, such as idle,
+    load, run
+  - Use a packed `struct` when several fields should travel as one vector, valid,
+    opcode
+  - An unpacked struct keeps separate members and cannot be assigned as one flat vector
+  - The distinction matters for ports, assignments, and synthesis
+  notes: Here is the core idea. Use `typedef` when you want a reusable type alias,
+    like naming an eight-bit byte or a bus of four bytes. Use `enum` when a signal
+    represents a small set of named states, such as idle, load, run, and done. Use
+    a packed `struct` when several fields should travel as one vector—valid, opcode,
+    and data in a single packet type. An unpacked struct keeps separate members and
+    cannot be assigned as one flat vector. The distinction matters for ports, assignments,
+    and synthesis.
+- type: image
+  title: Browser lab
+  image: assets/lab-starter.png
+  caption: Typedef lab starter
+  notes: In the browser lab track, open the typedef lab and load the starter. You
+    will see the challenge area, a mode picker for typedef, enum, packed struct, and
+    unpacked struct, and a code preview with layout notes. Start with the auto enum
+    preset and read how IDLE through DONE map to values on a two-bit base type. Then
+    switch to packed struct and notice how the fields concatenate with the first member
+    at the most significant end. The lab guides the details; your job is to connect
+    each construct to how storage and bit layout actually work.
+- type: bullets
+  title: Real SV practice
+  bullets:
+  - In the real SystemVerilog track
+  - Keep it minimal
+  - The point is not a full FSM
+  - You are practicing how to name types once and reuse them everywhere the design
+    needs that
+  - '```systemverilog // typedef_demo.sv'
+  notes: "In the real SystemVerilog track, write a tiny sketch that declares a state\
+    \ enum and a packed packet struct. Keep it minimal: a typedef enum for states,\
+    \ a typedef struct packed for a small bus, and one variable of each type. The\
+    \ point is not a full FSM. You are practicing how to name types once and reuse\
+    \ them everywhere the design needs that shape.\n\n```systemverilog\n// typedef_demo.sv\
+    \ — enum state + packed packet\ntypedef enum logic [1:0] {\n  IDLE, LOAD, RUN,\
+    \ DONE\n} state_t;\n\ntypedef struct packed {\n  logic       valid;\n  logic [2:0]\
+    \ opcode;\n  logic [7:0] data;\n} pkt_t;\n\nmodule typedef_demo;\n  state_t st;\n\
+    \  pkt_t   p;\nendmodule\n```"
+- type: bullets
+  title: Pitfalls to watch
+  bullets:
+  - Do not confuse `typedef` with declaring a variable, typedef only names a type
+  - Do not assume an unpacked struct can be assigned like a single vector
+  - 'Watch enum base width: if your largest value needs more bits, widen the base
+    type'
+  - And remember packed struct member order
+  notes: 'Do not confuse `typedef` with declaring a variable—typedef only names a
+    type; storage appears when you declare a signal. Do not assume an unpacked struct
+    can be assigned like a single vector; only packed structs concatenate into one
+    bit range. Watch enum base width: if your largest value needs more bits, widen
+    the base type. And remember packed struct member order: the first field listed
+    is the most significant bits in the vector.'
+- type: bullets
+  title: Your turn
+  bullets:
+  - Complete the checklist for at least one track, preferably both
+  - In the browser lab
+  - In the real SystemVerilog track
+  - When you are ready
+  notes: Complete the checklist for at least one track—preferably both. In the browser
+    lab, compare auto enum with explicit enum values, then contrast packed and unpacked
+    struct layout. In the real SystemVerilog track, write a tiny `.sv` sketch with
+    a typedef enum and a packed struct. When you are ready, take the short quiz, then
+    continue to multi-dimensional arrays in the next module.
