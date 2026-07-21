@@ -10,4 +10,4 @@ Track A (real SystemVerilog design). Keep sketches tiny and synthesizable-minded
 
 ## Stretch (optional)
 
-Peek at [`../learn_verilog_systemverilog/`](../learn_verilog_systemverilog/) for fuller examples — not required to finish the checklist.
+Peek at this module’s `examples/` for fuller examples — not required to finish the checklist.

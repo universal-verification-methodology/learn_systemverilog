@@ -120,4 +120,3 @@ All primary labs for this course are **shipped**: [bit-vs-logic](https://univers
 
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — see [`LICENSE`](LICENSE).
 
-Path split from [`learn_verilog_systemverilog`](https://github.com/universal-verification-methodology/learn_verilog_systemverilog). Platform tools and the parent monorepo may carry additional notices.

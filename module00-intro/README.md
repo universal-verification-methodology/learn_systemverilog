@@ -13,7 +13,7 @@
 | **A — Real SV** | Local editor + optional simulator | Muscle memory, packages/interfaces you keep |
 | **B — Browser lab** | Interactive lab on the learning platform | Concept literacy, instant feedback |
 
-Prereq: **learn_verilog** (1364 RTL). Next: **learn_uvm2017**, protocols, or simulators. Legacy: [`../learn_verilog_systemverilog/`](../learn_verilog_systemverilog/).
+Prereq: **learn_verilog** (1364 RTL). Next: **learn_uvm2017**, protocols, or simulators. Offline example: this module’s `examples/`.
 
 ## Setup (Track A)
 
